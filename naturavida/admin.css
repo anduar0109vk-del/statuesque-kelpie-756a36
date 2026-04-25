@@ -1,0 +1,40 @@
+.admin-panel {
+    background-color: #f9f9f9;
+    padding: 60px 0;
+    margin: 40px 0;
+    border-top: 1px solid #e8f0e5;
+    border-bottom: 1px solid #e8f0e5;
+}
+
+.product-form {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-panel table input,
+.admin-panel table select {
+    min-width: 100px;
+}
+
+.admin-panel .table {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn-success {
+    background-color: #2a6b2f;
+    border-color: #2a6b2f;
+}
+
+.btn-success:hover {
+    background-color: #1e5022;
+    border-color: #1e5022;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}

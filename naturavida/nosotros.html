@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natura Essentials | Nosotros</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="nosotros.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-icon"></span>
+                <span class="brand-text">Natura Essentials</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="#"><i class="fas fa-search"></i></a>
+                    <a href="carrito.html"><i class="fas fa-shopping-bag"></i><span id="cartCount"
+                            class="cart-badge">0</span></a>
+                    <a href="#" id="userIconNav"><i class="fas fa-user"></i></a>
+                    <a href="#" id="logoutLinkNav" style="display: none;"><i class="fas fa-sign-out-alt"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-nosotros">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-12 text-center">
+                    <h1 class="hero-title">Nuestra Historia</h1>
+                    <p class="hero-subtitle">Conoce quiénes somos y qué nos impulsa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="historia">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <img src="data:image/jpeg;base64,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"
+                        alt="Nuestra historia" class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6">
+                    <h2>¿Cómo empezó todo?</h2>
+                    <p class="lead">Natura Essentials nació en 2020 con un sueño: acercar la cosmética natural y
+                        sostenible a todos los hogares.</p>
+                    <p>Fundada por un grupo de amantes de la naturaleza y el cuidado personal, nuestra marca se ha
+                        convertido en un referente de productos libres de químicos agresivos, cruelty-free y respetuosos
+                        con el medio ambiente.</p>
+                    <p>Creemos que la belleza real viene de adentro hacia afuera, y por eso cada uno de nuestros
+                        productos está formulado con ingredientes puros, orgánicos y de origen ético.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mision-vision">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card-mision">
+                        <i class="fas fa-star fa-3x"></i>
+                        <h3>Misión</h3>
+                        <p>Ofrecer productos de cosmética natural de alta calidad que promuevan el bienestar integral,
+                            cuidando el planeta y apoyando a comunidades locales.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card-vision">
+                        <i class="fas fa-eye fa-3x"></i>
+                        <h3>Visión</h3>
+                        <p>Ser la marca líder en cosmética natural sostenible de Latinoamérica, inspirando un estilo de
+                            vida consciente y respetuoso con el medio ambiente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="valores">
+        <div class="container">
+            <h2 class="section-title">Nuestros Valores</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="valor-card">
+                        <i class="fas fa-seedling fa-2x"></i>
+                        <h4>Sostenibilidad</h4>
+                        <p>Comprometidos con el planeta</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="valor-card">
+                        <i class="fas fa-heart fa-2x"></i>
+                        <h4>Transparencia</h4>
+                        <p>Ingredientes claros y honestos</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="valor-card">
+                        <i class="fas fa-hand-holding-heart fa-2x"></i>
+                        <h4>Calidad</h4>
+                        <p>Excelencia en cada producto</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="valor-card">
+                        <i class="fas fa-users fa-2x"></i>
+                        <h4>Comunidad</h4>
+                        <p>Apoyo a productores locales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h4> Natura Essentials</h4>
+                    <p>Productos naturales para tu bienestar integral.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Enlaces rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="catalogo.html">Productos</a></li>
+                        <li><a href="nosotros.html">Nosotros</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contacto</h5>
+                    <p><i class="fab fa-whatsapp"></i> +51 987 654 321</p>
+                    <p><i class="far fa-envelope"></i> hola@naturaessentials.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Natura Essentials. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="carrito.js"></script>
+    <script>
+        function verificarSesionNav() {
+            const userSession = localStorage.getItem('natura_user');
+            const userIcon = document.getElementById('userIconNav');
+            const logoutLink = document.getElementById('logoutLinkNav');
+
+            if (userSession) {
+                if (userIcon) userIcon.style.display = 'none';
+                if (logoutLink) logoutLink.style.display = 'inline-block';
+                logoutLink.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    localStorage.removeItem('natura_user');
+                    window.location.href = 'index.html';
+                });
+            } else {
+                if (userIcon) userIcon.style.display = 'inline-block';
+                if (logoutLink) logoutLink.style.display = 'none';
+                if (userIcon) {
+                    userIcon.addEventListener('click', () => {
+                        window.location.href = 'login.html';
+                    });
+                }
+            }
+        }
+        document.addEventListener('DOMContentLoaded', verificarSesionNav);
+    </script>
+</body>
+
+</html>

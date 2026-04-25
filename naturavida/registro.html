@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Natura Essentials</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7e9 0%, #eef3e6 100%);
+            min-height: 100vh;
+        }
+        .register-container {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .register-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .register-header h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1a3b1c;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #d4e0d4;
+        }
+        .btn-register {
+            background-color: #2a6b2f;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            width: 100%;
+        }
+        .btn-register:hover {
+            background-color: #1e5022;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .login-link a {
+            color: #2a6b2f;
+            text-decoration: none;
+        }
+        .password-requirements {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="register-container">
+            <div class="register-header">
+                <span style="font-size: 3rem;"></span>
+                <h2>Crear Cuenta</h2>
+                <p>Regístrate para empezar a comprar</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="mb-3">
+                    <label class="form-label">Nombre completo</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Tu nombre" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Correo electrónico</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="ejemplo@correo.com" required>
+                    <div id="emailError" class="text-danger small mt-1" style="display: none;"> Correo inválido</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+                    <div class="password-requirements">
+                        ✔ Mínimo 8 caracteres<br>
+                        ✔ Al menos una mayúscula<br>
+                        ✔ Al menos un número
+                    </div>
+                    <div id="passwordError" class="text-danger small mt-1" style="display: none;"> La contraseña no cumple los requisitos</div>
+                </div>
+                <button type="submit" class="btn btn-register btn-success">
+                    <i class="fas fa-user-plus me-2"></i>Registrarse
+                </button>
+            </form>
+            
+            <div class="login-link">
+                <a href="login.html">¿Ya tienes cuenta? Inicia sesión aquí</a>
+            </div>
+            <div class="login-link mt-2">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Regex para validar email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        // Regex para validar contraseña: mínimo 8, una mayúscula, un número
+        const passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+        // Cargar usuarios existentes o inicializar array vacío
+        let usuarios = JSON.parse(localStorage.getItem('natura_usuarios')) || [];
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            
+            let isValid = true;
+            
+            // Validar email
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+            
+            // Validar contraseña
+            if (!passwordRegex.test(password)) {
+                document.getElementById('passwordError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('passwordError').style.display = 'none';
+            }
+            
+            if (!isValid) return;
+            
+            // Verificar si el correo ya está registrado 
+            const emailExiste = usuarios.some(user => user.email === email);
+            if (emailExiste) {
+                alert('Este correo ya está registrado. Por favor inicia sesión.');
+                return;
+            }
+            
+            // Crear nuevo usuario 
+            const nuevoUsuario = {
+                id: Date.now(),
+                nombre: nombre,
+                email: email,
+                password: password, 
+                role: 'user',
+                fechaRegistro: new Date().toISOString()
+            };
+            
+            usuarios.push(nuevoUsuario);
+            localStorage.setItem('natura_usuarios', JSON.stringify(usuarios));
+            
+            // Iniciar sesión automáticamente después del registro
+            localStorage.setItem('natura_user', JSON.stringify({ email, role: 'user', name: nombre }));
+            
+            alert('¡Registro exitoso! Bienvenido a Natura Essentials');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fefcf8;
+    color: #2d3e2b;
+}
+
+h1, h2, h3, h4, .brand-text {
+    font-family: 'Playfair Display', serif;
+}
+
+.navbar {
+    padding: 15px 0;
+    background-color: white !important;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2a6b2f !important;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #3a5a3a !important;
+    margin: 0 12px;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #2a6b2f !important;
+}
+
+.nav-icons a {
+    color: #3a5a3a;
+    margin-left: 20px;
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #2a6b2f;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.hero-nosotros {
+    background: linear-gradient(135deg, #f5f7e9 0%, #eef3e6 100%);
+    padding: 150px 0 80px;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #1a3b1c;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #5a6e5a;
+}
+
+.historia {
+    padding: 80px 0;
+}
+
+.historia h2 {
+    font-size: 2rem;
+    color: #1a3b1c;
+    margin-bottom: 20px;
+}
+
+.historia p {
+    color: #5a6e5a;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.mision-vision {
+    background-color: white;
+    padding: 80px 0;
+}
+
+.card-mision, .card-vision {
+    background: #fefcf8;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.card-mision:hover, .card-vision:hover {
+    transform: translateY(-5px);
+}
+
+.card-mision i, .card-vision i {
+    color: #2a6b2f;
+    margin-bottom: 20px;
+}
+
+.card-mision h3, .card-vision h3 {
+    font-size: 1.5rem;
+    color: #1a3b1c;
+    margin-bottom: 15px;
+}
+
+.valores {
+    padding: 80px 0;
+    background-color: #fefcf8;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #1a3b1c;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title:after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #2a6b2f;
+    margin: 15px auto 0;
+}
+
+.valor-card {
+    text-align: center;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.valor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.valor-card i {
+    color: #2a6b2f;
+    margin-bottom: 15px;
+}
+
+.valor-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #1a3b1c;
+}
+
+.valor-card p {
+    color: #5a6e5a;
+    font-size: 0.9rem;
+}
+
+.footer {
+    background-color: #1a3b1c;
+    color: #e8f0e5;
+    padding: 50px 0 20px;
+    margin-top: 60px;
+}
+
+.footer h4, .footer h5 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer ul li {
+    margin-bottom: 10px;
+}
+
+.footer ul li a {
+    color: #c8dcc8;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer ul li a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid #2d5a2f;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    .historia {
+        text-align: center;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
